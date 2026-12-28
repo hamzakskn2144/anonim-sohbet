@@ -5,15 +5,17 @@ const path = require("path");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: false } });
+const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1024 * 1024 });
 const PORT = process.env.PORT || 3000;
 const ROOM_LIMIT = 50;
 const roomMembers = new Map(Array.from({length: 5}, (_, i) => [`${i+1}`, new Set()]));
+const getRoomCounts = () => Object.fromEntries([...roomMembers].map(([room, members]) => [room, members.size]));
 
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 io.on("connection", socket => {
+  socket.emit("roomCounts", getRoomCounts());
   socket.on("joinRoom", ({ name, room, adminPassword }, reply = () => {}) => {
     name = String(name || "").trim().slice(0, 24);
     room = String(room || "");
@@ -48,6 +50,7 @@ io.on("connection", socket => {
     reply({ ok: true, room, count: members.size, limit: ROOM_LIMIT });
     socket.to(room).emit("notice", `${name} sohbete katıldı.`);
     io.to(room).emit("roomCount", members.size);
+    io.emit("roomCounts", getRoomCounts());
   });
 
   socket.on("chatMessage", raw => {
@@ -63,16 +66,38 @@ io.on("connection", socket => {
     });
   });
 
+  socket.on("audioMessage", ({ audio, mimeType } = {}) => {
+    const room = socket.data.room;
+    if (!room) return;
+    if (!Buffer.isBuffer(audio) || audio.length === 0 || audio.length > 512 * 1024) {
+      socket.emit("audioError", "Ses kaydı en fazla 512 KB olabilir. Daha kısa bir kayıt yap.");
+      return;
+    }
+    const allowedTypes = ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg"];
+    const safeMimeType = String(mimeType || "").split(";")[0].toLowerCase();
+    if (!allowedTypes.includes(safeMimeType)) {
+      socket.emit("audioError", "Bu ses biçimi desteklenmiyor. Başka bir tarayıcı dene.");
+      return;
+    }
+    io.to(room).emit("audioMessage", {
+      name: socket.data.name,
+      isAdmin: socket.data.isAdmin === true,
+      audio,
+      mimeType: safeMimeType,
+      time: new Date().toISOString()
+    });
+  });
+
   socket.on("disconnect", () => {
     const room = socket.data.room;
     if (!room) return;
     roomMembers.get(room).delete(socket.id);
     socket.to(room).emit("notice", `${socket.data.name} sohbetten ayrıldı.`);
     io.to(room).emit("roomCount", roomMembers.get(room).size);
+    io.emit("roomCounts", getRoomCounts());
   });
 });
 
 server.listen(PORT, "0.0.0.0", () => console.log(`Anon Chat listening on ${PORT}`));
-
 
 
