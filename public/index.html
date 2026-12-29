@@ -2,87 +2,76 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101114"><title>ANON CHAT</title>
+<meta name="theme-color" content="#101114"><title>Anon Chat · HakoBaba</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101114;color:#f5f5f5;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
-.card{width:min(100%,620px);background:#191a20;border:1px solid #30313a;border-radius:22px;padding:22px;box-shadow:0 18px 60px #0006}
-h1{margin:0;font-size:26px;letter-spacing:2px}.sub{color:#a5a6b0;margin:6px 0 22px}
-label{display:block;font-weight:650;margin:16px 0 8px}input,button{font:inherit;border-radius:12px}input{width:100%;padding:14px;background:#111218;color:#fff;border:1px solid #393a45;outline:none}input:focus{border-color:#22c55e}
-.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.room{background:#22232b;border:1px solid #3a3b45;color:#eee;padding:14px;text-align:left;cursor:pointer}.room.active{border:2px solid #22c55e;background:#1b2a21}.room small{display:block;color:#a5a6b0;margin-top:4px}
-button.primary{width:100%;margin-top:18px;padding:14px;border:0;background:#16a34a;color:white;font-weight:750;cursor:pointer}.primary:disabled{opacity:.4;cursor:not-allowed}
-#chat{display:none}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34353d;padding-bottom:14px}.count{color:#86efac;font-size:14px}.messages{height:min(52vh,430px);overflow:auto;background:#111218;border-radius:14px;margin:16px 0;padding:14px}.msg{margin:0 0 14px;overflow-wrap:anywhere}.msg b{color:#86efac}.msg b.admin-name{background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe600,#35d05b,#20c5ff,#a855f7,#ff4da6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;filter:drop-shadow(0 0 5px #ffffff22)}.admin-password{display:none}.admin-password.show{display:block}.msg time{color:#777986;font-size:11px;margin-left:8px}.notice{color:#999ba6;font-size:13px;font-style:italic;margin:10px 0}.send{display:flex;gap:8px}.send input{flex:1;min-width:0}.send button{margin:0;width:auto;padding:0 18px}.voice-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.voice-tools button{border:1px solid #3a3b45;background:#22232b;color:#fff;border-radius:12px;padding:11px 14px;cursor:pointer}.voice-tools button:disabled{opacity:.45;cursor:not-allowed}.voice-status{font-size:13px;color:#a5a6b0;margin-top:7px;min-height:18px}.msg audio{display:block;max-width:100%;width:280px;margin-top:8px}.error{color:#fca5a5;min-height:22px;margin-top:10px;font-size:14px}
-@media(max-width:420px){.card{padding:17px}.rooms{gap:8px}.room{padding:12px}}
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:14px}
+.card{width:min(100%,760px);background:#191a20;border:1px solid #30313a;border-radius:22px;padding:20px;box-shadow:0 18px 60px #0006}
+.brand{font-size:12px;font-weight:800;letter-spacing:1.8px;background:linear-gradient(90deg,#ff4d6d,#ffb84d,#f9ed69,#53d769,#46c7ff,#a78bfa,#ff70c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:3px 0 0;font-size:25px;letter-spacing:2px}.sub{color:#a5a6b0;margin:6px 0 20px}
+label{display:block;font-weight:650;margin:15px 0 8px}input,button{font:inherit;border-radius:12px}input{width:100%;padding:13px;background:#111218;color:#fff;border:1px solid #393a45;outline:none}input:focus{border-color:#22c55e}
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.room{background:#22232b;border:1px solid #3a3b45;color:#eee;padding:13px;text-align:left;cursor:pointer}.room.active{border:2px solid #22c55e;background:#1b2a21}.room small{display:block;color:#a5a6b0;margin-top:4px}
+button.primary{margin-top:14px;padding:13px 16px;border:0;background:#16a34a;color:white;font-weight:750;cursor:pointer}.primary:disabled{opacity:.4;cursor:not-allowed}
+#chat{display:none}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34353d;padding-bottom:13px;gap:10px}.count{color:#86efac;font-size:13px;white-space:nowrap}.messages{height:min(40vh,340px);overflow:auto;background:#111218;border-radius:14px;margin:14px 0;padding:13px}.msg{margin:0 0 13px;overflow-wrap:anywhere}.msg b{color:#86efac}.msg b.admin-name{background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe600,#35d05b,#20c5ff,#a855f7,#ff4da6);background-size:250% 100%;animation:rainbow 3s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950;filter:drop-shadow(0 0 5px #ffffff22)}@keyframes rainbow{to{background-position:250% 0}}.admin-password{display:none}.admin-password.show{display:block}.msg time{color:#777986;font-size:11px;margin-left:8px}.notice{color:#999ba6;font-size:13px;font-style:italic;margin:10px 0}.send{display:flex;gap:8px}.send input{flex:1;min-width:0}.send button{margin:0}.voice-tools,.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.voice-tools button,.actions button,.reaction{border:1px solid #3a3b45;background:#22232b;color:#fff;border-radius:11px;padding:9px 12px;cursor:pointer}.voice-tools button:disabled{opacity:.45;cursor:not-allowed}.voice-status{font-size:13px;color:#a5a6b0;margin-top:7px;min-height:18px}.msg audio{display:block;max-width:100%;width:280px;margin-top:8px}.error{color:#fca5a5;min-height:22px;margin-top:10px;font-size:14px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.panel{background:#111218;border:1px solid #30313a;border-radius:14px;padding:12px;min-width:0}.panel h3{font-size:14px;margin:0 0 9px}.user{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #252630;font-size:13px}.user:last-child{border:0}.user button{font-size:11px;padding:5px 7px}.user .admin-name{background:linear-gradient(90deg,#ff3b3b,#ffe600,#35d05b,#20c5ff,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}.private-box{margin-top:12px;display:none}.private-box.open{display:block}.private-box .send{margin-top:8px}.private-log{max-height:120px;overflow:auto;color:#c9c9d2;font-size:12px}.voice-users{font-size:13px;color:#c5c6d0;margin-top:8px}.voice-user{padding:4px 0}.reactions{display:flex;gap:5px;margin-top:7px}.reaction{padding:3px 7px;font-size:12px}.foot{margin-top:16px;text-align:center;color:#777986;font-size:11px}.admin-tag{color:#fbbf24;font-size:10px;margin-left:5px}
+@media(max-width:560px){.card{padding:15px}.panels{grid-template-columns:1fr}.messages{height:36vh}.top h1{font-size:19px}}
 </style></head>
 <body><main class="card">
 <section id="entry">
-<h1>ANON CHAT</h1><p class="sub">İsmini yaz, odanı seç, sohbete başla.</p>
+<div class="brand">HAKOBABA</div><h1>ANON CHAT</h1><p class="sub">İsmini yaz, odanı seç, sohbete başla.</p>
 <label for="nickname">Takma adın</label><input id="nickname" maxlength="24" placeholder="İstediğin ismi yaz..." autocomplete="off">
 <div class="admin-password" id="adminPasswordWrap"><label for="adminPassword">Admin şifresi</label><input id="adminPassword" type="password" placeholder="Admin şifren" autocomplete="current-password"></div>
 <label>Sohbet odası</label><div class="rooms" id="rooms"></div>
 <button class="primary" id="join">Sohbete Katıl</button><div class="error" id="entryError"></div>
 </section>
 <section id="chat">
-<div class="top"><div><h1 style="font-size:21px">ANON CHAT</h1><span class="sub" id="roomTitle">Oda 1</span></div><span class="count" id="count">0 / 50</span></div>
+<div class="top"><div><div class="brand">HAKOBABA</div><h1>ANON CHAT</h1><span class="sub" id="roomTitle">Oda 1</span></div><span class="count" id="count">0 / 50</span></div>
 <div class="messages" id="messages" aria-live="polite"></div>
 <form class="send" id="sendForm"><input id="message" maxlength="1000" placeholder="Mesajını yaz..." autocomplete="off"><button class="primary" type="submit">Gönder</button></form>
 <div class="voice-tools"><button type="button" id="recordVoice">🎙️ Ses kaydet</button><button type="button" id="sendVoice" disabled>Sesli mesajı gönder</button><button type="button" id="cancelVoice" disabled>İptal</button></div>
 <div class="voice-status" id="voiceStatus" aria-live="polite"></div>
-<button id="leave" style="background:none;border:0;color:#a5a6b0;margin-top:12px;cursor:pointer">Odadan ayrıl</button>
-</section></main>
+<div class="panel" style="margin-top:13px"><h3>🎧 Canlı sesli oda <span id="voiceCount" class="count">0 / 10</span></h3><div class="voice-tools"><button type="button" id="joinVoice">Sesli odaya katıl</button><button type="button" id="micToggle" disabled>🎙️ Mikrofonu kapat</button><button type="button" id="leaveVoice" disabled>Sesli odadan çık</button></div><div class="voice-status" id="liveVoiceStatus">Canlı konuşmak için sesli odaya katıl.</div><div id="voiceUsers" class="voice-users"></div><div id="remoteAudio"></div></div>
+<div class="panels">
+<div class="panel"><h3>🟢 Odadakiler</h3><div id="userList"></div></div>
+<div class="panel"><h3>✉️ Özel mesaj</h3><div id="privateHint" class="voice-status">Özel mesaj için bir kullanıcı seç.</div><div class="private-box" id="privateBox"><div id="privateTitle"></div><div class="private-log" id="privateLog"></div><form class="send" id="privateForm"><input id="privateMessage" maxlength="500" placeholder="Özel mesaj yaz..."><button type="submit">Gönder</button></form></div></div>
+</div>
+<button id="leave" style="background:none;border:0;color:#a5a6b0;margin-top:13px;cursor:pointer">Odadan ayrıl</button>
+</section><div class="foot">Anon Chat · HakoBaba</div></main>
 <script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
 <script>
-const socket=io();
-let selected="1", joined=false;
-const rooms=document.getElementById("rooms");
+const socket=io();let selected="1",joined=false,selectedUser=null,liveRoom=null,micOn=true;
+const $=id=>document.getElementById(id),rooms=$("rooms");
 for(let i=1;i<=5;i++){const b=document.createElement("button");b.className="room"+(i===1?" active":"");b.innerHTML=`Oda ${i}<small id="roomCount-${i}">0/50 kişi</small>`;b.type="button";b.onclick=()=>{selected=String(i);document.querySelectorAll(".room").forEach(x=>x.classList.remove("active"));b.classList.add("active")};rooms.appendChild(b)}
-const $=id=>document.getElementById(id);
 function notice(text){const p=document.createElement("p");p.className="notice";p.textContent=text;$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
 function messageHeader(p,data){const b=document.createElement("b");b.textContent=data.name;if(data.isAdmin)b.className="admin-name";const t=document.createElement("time");t.textContent=new Date(data.time).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});p.append(b,t)}
-function addMessage(data){const p=document.createElement("p");p.className="msg";messageHeader(p,data);const body=document.createElement("div");body.textContent=data.message;p.append(body);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
-function addAudioMessage(data){const p=document.createElement("p");p.className="msg";messageHeader(p,data);const player=document.createElement("audio");player.controls=true;player.preload="metadata";const blob=new Blob([data.audio],{type:data.mimeType});player.src=URL.createObjectURL(blob);player.addEventListener("ended",()=>URL.revokeObjectURL(player.src),{once:true});p.append(player);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
-$("join").onclick=()=>{const name=$("nickname").value.trim();$("entryError").textContent="";socket.emit("joinRoom",{name,room:selected,adminPassword:$("adminPassword").value},result=>{if(!result?.ok){$("entryError").textContent=result?.error||"Bağlantı kurulamadı.";return}joined=true;$("entry").style.display="none";$("chat").style.display="block";$("roomTitle").textContent="Oda "+selected;$("count").textContent=result.count+" / 50";notice("Sohbete hoş geldin, "+name+"!");$("message").focus()})};
-$("nickname").addEventListener("input",()=>{const isAdmin=$("nickname").value.trim().toLocaleLowerCase("tr-TR")==="hako(admin)";$("adminPasswordWrap").classList.toggle("show",isAdmin)});
-$("sendForm").onsubmit=e=>{e.preventDefault();const value=$("message").value.trim();if(value){socket.emit("chatMessage",value);$("message").value=""}};
+function addMessage(data){const p=document.createElement("div");p.className="msg";p.dataset.messageId=data.id||"";messageHeader(p,data);const body=document.createElement("div");body.textContent=data.message;p.append(body);const reactions=document.createElement("div");reactions.className="reactions";["👍","❤️","😂","😮","👏","🔥"].forEach(emoji=>{const b=document.createElement("button");b.className="reaction";b.textContent=emoji;b.onclick=()=>socket.emit("react",{messageId:data.id,emoji});reactions.append(b)});p.append(reactions);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
+function addAudioMessage(data){const p=document.createElement("p");p.className="msg";messageHeader(p,data);const player=document.createElement("audio");player.controls=true;player.preload="metadata";player.src=URL.createObjectURL(new Blob([data.audio],{type:data.mimeType}));p.append(player);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
+$("join").onclick=()=>{const name=$("nickname").value.trim();$("entryError").textContent="";socket.emit("joinRoom",{name,room:selected,adminPassword:$("adminPassword").value},result=>{if(!result?.ok){$("entryError").textContent=result?.error||"Bağlantı kurulamadı.";return}joined=true;window.isAdminUser=name.toLocaleLowerCase("tr-TR")==="hako(admin)";$("entry").style.display="none";$("chat").style.display="block";$("roomTitle").textContent="Oda "+selected;$("count").textContent=result.count+" / 50";notice("Sohbete hoş geldin, "+name+"!");$("message").focus()})};
+$("nickname").addEventListener("input",()=>{$("adminPasswordWrap").classList.toggle("show",$("nickname").value.trim().toLocaleLowerCase("tr-TR")==="hako(admin)")});
+$("sendForm").onsubmit=e=>{e.preventDefault();const v=$("message").value.trim();if(v){socket.emit("chatMessage",v);$("message").value=""}};
+function renderUsers(users){$("userList").replaceChildren();users.forEach(u=>{const row=document.createElement("div");row.className="user";const name=document.createElement("span");name.textContent=u.name+(u.isAdmin?" ★":"");if(u.isAdmin)name.className="admin-name";row.append(name);const controls=document.createElement("span");if(u.id!==socket.id){const dm=document.createElement("button");dm.textContent="Mesaj";dm.onclick=()=>openPrivate(u);controls.append(dm);const block=document.createElement("button");block.textContent="Engelle";block.onclick=()=>socket.emit("blockUser",{targetId:u.id},()=>{block.textContent="Engellendi";block.disabled=true});controls.append(block);if(window.isAdminUser){["mute","unmute","kick"].forEach(action=>{const b=document.createElement("button");b.textContent=action==="mute"?"Yazılı sustur":action==="unmute"?"Susturmayı aç":"Odadan at";b.onclick=()=>socket.emit("adminAction",{action,targetId:u.id},r=>{if(!r?.ok)alert(r?.error||"İşlem başarısız")});controls.append(b)})}}row.append(controls);$("userList").append(row)})}
+function openPrivate(u){selectedUser=u;$("privateBox").classList.add("open");$("privateHint").style.display="none";$("privateTitle").textContent=u.name+" ile özel mesaj";$("privateLog").textContent=""}
+$("privateForm").onsubmit=e=>{e.preventDefault();if(!selectedUser)return;const message=$("privateMessage").value.trim();if(!message)return;socket.emit("privateMessage",{targetId:selectedUser.id,message},r=>{if(!r?.ok)alert(r?.error||"Mesaj gönderilemedi")});$("privateMessage").value=""};
+socket.on("privateMessage",m=>{if(selectedUser&&(m.fromId===selectedUser.id||m.toId===selectedUser.id)){const line=document.createElement("p");line.textContent=(m.fromId===socket.id?"Sen":m.from)+": "+m.message;$("privateLog").append(line)}else notice("Yeni özel mesaj: "+m.from)});
+socket.on("users",renderUsers);socket.on("reaction",r=>{const msg=[...document.querySelectorAll(".msg")].find(x=>x.dataset.messageId===r.messageId);if(msg){const b=document.createElement("span");b.className="reaction";b.textContent=r.emoji;msg.querySelector(".reactions")?.append(b)}});
+socket.on("moderation",d=>notice(d.muted?"Yönetici seni susturdu.":"Susturman kaldırıldı."));
+socket.on("kicked",m=>{alert(m);location.reload()});
+socket.on("roomCounts",c=>{for(let i=1;i<=5;i++)$("roomCount-"+i).textContent=(c?.[String(i)]??0)+"/50 kişi"});
+socket.on("voiceCounts",c=>{$("voiceCount").textContent=(c?.[selected]??0)+" / 10"});
+socket.on("voiceUsers",d=>{if(d.room!==selected)return;$("voiceUsers").replaceChildren();d.users.forEach(u=>{const x=document.createElement("div");x.className="voice-user";x.textContent="🎙️ "+u.name;$("voiceUsers").append(x)})});
+socket.on("audioMessage",addAudioMessage);socket.on("audioError",m=>$("voiceStatus").textContent=m);socket.on("chatMessage",addMessage);socket.on("notice",notice);socket.on("roomCount",n=>$("count").textContent=n+" / 50");
+socket.on("disconnect",()=>{if(joined)notice("Bağlantı kesildi. Sayfayı yenileyip tekrar katıl.")});
 let mediaRecorder=null,recordedChunks=[],recordedBlob=null,recordingTimer=null;
 const recordButton=$("recordVoice"),sendVoiceButton=$("sendVoice"),cancelVoiceButton=$("cancelVoice"),voiceStatus=$("voiceStatus");
 function clearVoiceDraft(){recordedChunks=[];recordedBlob=null;sendVoiceButton.disabled=true;cancelVoiceButton.disabled=true;voiceStatus.textContent=""}
 function stopRecording(){if(mediaRecorder&&mediaRecorder.state==="recording")mediaRecorder.stop();recordButton.textContent="🎙️ Ses kaydet";if(recordingTimer)clearTimeout(recordingTimer);recordingTimer=null}
-recordButton.onclick=async()=>{
-  if(mediaRecorder&&mediaRecorder.state==="recording"){stopRecording();return}
-  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){voiceStatus.textContent="Bu tarayıcı ses kaydını desteklemiyor.";return}
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    const mimeCandidates=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
-    const mimeType=mimeCandidates.find(type=>MediaRecorder.isTypeSupported(type))||"";
-    mediaRecorder=mimeType?new MediaRecorder(stream,{mimeType}):new MediaRecorder(stream);
-    recordedChunks=[];recordedBlob=null;
-    mediaRecorder.ondataavailable=event=>{if(event.data&&event.data.size)recordedChunks.push(event.data)};
-    mediaRecorder.onstop=()=>{
-      stream.getTracks().forEach(track=>track.stop());
-      recordedBlob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/webm"});
-      if(recordedBlob.size>512*1024){clearVoiceDraft();voiceStatus.textContent="Kayıt çok büyük. Daha kısa bir ses kaydet (en fazla 512 KB).";return}
-      sendVoiceButton.disabled=!recordedBlob.size;cancelVoiceButton.disabled=!recordedBlob.size;
-      voiceStatus.textContent=recordedBlob.size?"Kayıt hazır. Gönderebilir veya iptal edebilirsin.":"Ses kaydı alınamadı.";
-    };
-    mediaRecorder.start();recordButton.textContent="⏹ Kaydı bitir";voiceStatus.textContent="Kayıt yapılıyor… En fazla 30 saniye.";
-    recordingTimer=setTimeout(stopRecording,30000);
-  }catch(error){voiceStatus.textContent=error?.name==="NotAllowedError"?"Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofon iznini aç.":"Mikrofon açılamadı."}
-};
-sendVoiceButton.onclick=async()=>{
-  if(!recordedBlob||!joined)return;
-  const mimeType=(recordedBlob.type||"audio/webm").split(";")[0].toLowerCase();
-  if(!["audio/webm","audio/mp4","audio/ogg","audio/mpeg"].includes(mimeType)){voiceStatus.textContent="Bu ses biçimi desteklenmiyor.";return}
-  sendVoiceButton.disabled=true;voiceStatus.textContent="Sesli mesaj gönderiliyor…";
-  const audio=new Uint8Array(await recordedBlob.arrayBuffer());
-  socket.emit("audioMessage",{audio,mimeType});
-  clearVoiceDraft();voiceStatus.textContent="Sesli mesaj gönderildi.";
-};
-cancelVoiceButton.onclick=()=>{if(mediaRecorder&&mediaRecorder.state==="recording")stopRecording();clearVoiceDraft()};
-$("leave").onclick=()=>{if(mediaRecorder&&mediaRecorder.state==="recording")stopRecording();socket.disconnect();location.reload()};
-socket.on("roomCounts",counts=>{for(let i=1;i<=5;i++){const label=$("roomCount-"+i);if(label)label.textContent=(counts?.[String(i)]??0)+"/50 kişi"}});
-socket.on("audioMessage",addAudioMessage);socket.on("audioError",message=>{voiceStatus.textContent=message});
-socket.on("chatMessage",addMessage);socket.on("notice",notice);socket.on("roomCount",n=>$("count").textContent=n+" / 50");
-socket.on("connect",()=>{});socket.on("disconnect",()=>{if(joined)notice("Bağlantı kesildi. Sayfayı yenileyip tekrar katıl.")});
+recordButton.onclick=async()=>{if(mediaRecorder&&mediaRecorder.state==="recording"){stopRecording();return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){voiceStatus.textContent="Bu tarayıcı ses kaydını desteklemiyor.";return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const types=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||"";mediaRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);recordedChunks=[];mediaRecorder.ondataavailable=e=>{if(e.data?.size)recordedChunks.push(e.data)};mediaRecorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());recordedBlob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/webm"});if(recordedBlob.size>512*1024){clearVoiceDraft();voiceStatus.textContent="Kayıt çok büyük. Daha kısa kaydet.";return}sendVoiceButton.disabled=!recordedBlob.size;cancelVoiceButton.disabled=!recordedBlob.size;voiceStatus.textContent=recordedBlob.size?"Kayıt hazır.":"Ses kaydı alınamadı."};mediaRecorder.start();recordButton.textContent="⏹ Kaydı bitir";voiceStatus.textContent="Kayıt yapılıyor… En fazla 30 saniye.";recordingTimer=setTimeout(stopRecording,30000)}catch(e){voiceStatus.textContent="Mikrofon izni verilmedi veya açılamadı."}};
+sendVoiceButton.onclick=async()=>{if(!recordedBlob||!joined)return;const mime=(recordedBlob.type||"audio/webm").split(";")[0].toLowerCase();if(!["audio/webm","audio/mp4","audio/ogg","audio/mpeg"].includes(mime)){voiceStatus.textContent="Ses biçimi desteklenmiyor.";return}sendVoiceButton.disabled=true;socket.emit("audioMessage",{audio:new Uint8Array(await recordedBlob.arrayBuffer()),mimeType:mime});clearVoiceDraft();voiceStatus.textContent="Sesli mesaj gönderildi."};
+cancelVoiceButton.onclick=()=>{if(mediaRecorder?.state==="recording")stopRecording();clearVoiceDraft()};
+async function leaveLiveVoice(){if(liveRoom){try{await liveRoom.disconnect()}catch(e){}liveRoom=null}socket.emit("voiceLeave");$("joinVoice").disabled=false;$("micToggle").disabled=true;$("leaveVoice").disabled=true;$("liveVoiceStatus").textContent="Sesli odadan ayrıldın.";$("remoteAudio").replaceChildren()}
+$("joinVoice").onclick=()=>{if(!window.LivekitClient){$("liveVoiceStatus").textContent="Ses kütüphanesi yüklenemedi. Sayfayı yenile.";return}$("joinVoice").disabled=true;$("liveVoiceStatus").textContent="Sesli oda hazırlanıyor…";socket.emit("voiceJoin",{},async result=>{if(!result?.ok){$("joinVoice").disabled=false;$("liveVoiceStatus").textContent=result?.error||"Sesli odaya katılınamadı.";return}try{liveRoom=new LivekitClient.Room({adaptiveStream:true,dynacast:true});liveRoom.on("trackSubscribed",(track)=>{if(track.kind==="audio"){const el=track.attach();$("remoteAudio").append(el)}});liveRoom.on("trackUnsubscribed",track=>track.detach().forEach(el=>el.remove()));liveRoom.on("disconnected",()=>{liveRoom=null;$("joinVoice").disabled=false;$("micToggle").disabled=true;$("leaveVoice").disabled=true});await liveRoom.connect(result.url,result.token);await liveRoom.localParticipant.setMicrophoneEnabled(true);micOn=true;$("micToggle").textContent="🎙️ Mikrofonu kapat";$("micToggle").disabled=false;$("leaveVoice").disabled=false;$("liveVoiceStatus").textContent="Canlı ses bağlantısı kuruldu. Konuşabilirsin."}catch(e){await leaveLiveVoice();$("liveVoiceStatus").textContent="Mikrofon açılamadı. Tarayıcı izinlerini kontrol et."}})};
+$("micToggle").onclick=async()=>{if(!liveRoom)return;micOn=!micOn;await liveRoom.localParticipant.setMicrophoneEnabled(micOn);$("micToggle").textContent=micOn?"🎙️ Mikrofonu kapat":"🔇 Mikrofonu aç"};
+$("leaveVoice").onclick=leaveLiveVoice;
+$("leave").onclick=async()=>{await leaveLiveVoice();if(mediaRecorder?.state==="recording")stopRecording();socket.disconnect();location.reload()};
+socket.on("connect",()=>{});
 </script></body></html>
-
-
