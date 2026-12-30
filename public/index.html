@@ -4,58 +4,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101114"><title>Anon Chat · HakoBaba</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101114;color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:14px}
-.card{width:min(100%,760px);background:#191a20;border:1px solid #30313a;border-radius:22px;padding:20px;box-shadow:0 18px 60px #0006}
-.brand{font-size:12px;font-weight:800;letter-spacing:1.8px;background:linear-gradient(90deg,#ff4d6d,#ffb84d,#f9ed69,#53d769,#46c7ff,#a78bfa,#ff70c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{margin:3px 0 0;font-size:25px;letter-spacing:2px}.sub{color:#a5a6b0;margin:6px 0 20px}
-label{display:block;font-weight:650;margin:15px 0 8px}input,button{font:inherit;border-radius:12px}input{width:100%;padding:13px;background:#111218;color:#fff;border:1px solid #393a45;outline:none}input:focus{border-color:#22c55e}
-.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.room{background:#22232b;border:1px solid #3a3b45;color:#eee;padding:13px;text-align:left;cursor:pointer}.room.active{border:2px solid #22c55e;background:#1b2a21}.room small{display:block;color:#a5a6b0;margin-top:4px}
-button.primary{margin-top:14px;padding:13px 16px;border:0;background:#16a34a;color:white;font-weight:750;cursor:pointer}.primary:disabled{opacity:.4;cursor:not-allowed}
-#chat{display:none}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34353d;padding-bottom:13px;gap:10px}.count{color:#86efac;font-size:13px;white-space:nowrap}.messages{height:min(40vh,340px);overflow:auto;background:#111218;border-radius:14px;margin:14px 0;padding:13px}.msg{margin:0 0 13px;overflow-wrap:anywhere}.msg b{color:#86efac}.msg b.admin-name{background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe600,#35d05b,#20c5ff,#a855f7,#ff4da6);background-size:250% 100%;animation:rainbow 3s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950;filter:drop-shadow(0 0 5px #ffffff22)}@keyframes rainbow{to{background-position:250% 0}}.admin-password{display:none}.admin-password.show{display:block}.msg time{color:#777986;font-size:11px;margin-left:8px}.notice{color:#999ba6;font-size:13px;font-style:italic;margin:10px 0}.send{display:flex;gap:8px}.send input{flex:1;min-width:0}.send button{margin:0}.voice-tools,.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.voice-tools button,.actions button,.reaction{border:1px solid #3a3b45;background:#22232b;color:#fff;border-radius:11px;padding:9px 12px;cursor:pointer}.voice-tools button:disabled{opacity:.45;cursor:not-allowed}.voice-status{font-size:13px;color:#a5a6b0;margin-top:7px;min-height:18px}.msg audio{display:block;max-width:100%;width:280px;margin-top:8px}.error{color:#fca5a5;min-height:22px;margin-top:10px;font-size:14px}
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.panel{background:#111218;border:1px solid #30313a;border-radius:14px;padding:12px;min-width:0}.panel h3{font-size:14px;margin:0 0 9px}.user{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #252630;font-size:13px}.user:last-child{border:0}.user button{font-size:11px;padding:5px 7px}.user .admin-name{background:linear-gradient(90deg,#ff3b3b,#ffe600,#35d05b,#20c5ff,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}.private-box{margin-top:12px;display:none}.private-box.open{display:block}.private-box .send{margin-top:8px}.private-log{max-height:120px;overflow:auto;color:#c9c9d2;font-size:12px}.voice-users{font-size:13px;color:#c5c6d0;margin-top:8px}.voice-user{padding:4px 0}.foot{margin-top:16px;text-align:center;color:#777986;font-size:11px}.admin-tag{color:#fbbf24;font-size:10px;margin-left:5px}
-@media(max-width:560px){.card{padding:15px}.panels{grid-template-columns:1fr}.messages{height:36vh}.top h1{font-size:19px}}
-
-/* Discord-inspired Anon Chat layout */
-body{display:block;padding:0;background:#1e1f22;min-height:100vh}
-.card{width:min(100%,1180px);min-height:100vh;margin:0 auto;padding:24px;background:#313338;border:0;border-radius:0;box-shadow:none}
-#entry{max-width:520px;margin:7vh auto;background:#2b2d31;border:1px solid #3f4147;border-radius:18px;padding:26px}
-#chat{display:none;grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:auto minmax(260px,1fr) auto auto auto auto;gap:12px;min-height:calc(100vh - 70px);align-content:start}
-#chat .top{grid-column:1/-1;grid-row:1;align-items:center;padding:14px 18px;background:#2b2d31;border:1px solid #3f4147;border-radius:12px}
-#chat .top h1{font-size:20px;letter-spacing:1px}
-#chat .top .brand{font-size:11px}
-#chat .top .sub{display:inline-block;margin:5px 0 0}
-#chat .messages{grid-column:1;grid-row:2;min-height:320px;height:calc(100vh - 330px);max-height:620px;margin:0;padding:20px;background:#2b2d31;border:1px solid #3f4147;border-radius:12px}
-#chat .msg{padding:10px 12px;margin:0 0 7px;border-radius:8px}
-#chat .msg:hover{background:#35373c}
-#chat .msg b{color:#dbdee1}
-#chat .msg b.admin-name{background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe600,#35d05b,#20c5ff,#a855f7,#ff4da6);background-size:250% 100%;animation:rainbow 3s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950}
-#chat .msg .message-body{color:#dbdee1;white-space:pre-wrap;line-height:1.5}#chat .msg.is-admin .message-body{color:#ff5555}
-#chat .send{grid-column:1;grid-row:3;background:#383a40;padding:8px;border-radius:10px;align-items:center}
-#chat .send input{background:#383a40;border:0;padding:12px}
-#chat .send button,.primary{background:#5865f2}
-#chat .voice-tools{grid-column:1;grid-row:4;margin:0}
-#chat>.voice-status{grid-column:1;grid-row:5}
-#chat>.panel{grid-column:1;grid-row:6}
-#chat .panels{grid-column:2;grid-row:2/7;display:flex;flex-direction:column;gap:12px;margin:0}
-#chat .panel{background:#2b2d31;border:1px solid #3f4147;border-radius:12px}
-#chat .panel h3{color:#f2f3f5}
-#chat .count{color:#b5b9ff}
-#chat .voice-tools button,#chat .actions button,#chat .reaction,.user button{background:#383a40;border-color:#4b4e56}
-#chat #leave{grid-column:1/-1;grid-row:7;justify-self:start}
-.foot{color:#777;margin-top:12px}
-@media(max-width:760px){
- .card{padding:12px}
- #chat{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(260px,1fr) auto auto auto auto auto;min-height:calc(100vh - 24px)}
- #chat .top{grid-column:1;grid-row:1}
- #chat .messages{grid-column:1;grid-row:2;height:42vh;min-height:240px}
- #chat .send{grid-column:1;grid-row:3}
- #chat .voice-tools{grid-column:1;grid-row:4}
- #chat>.voice-status{grid-column:1;grid-row:5}
- #chat>.panel{grid-column:1;grid-row:6}
- #chat .panels{grid-column:1;grid-row:7;display:grid;grid-template-columns:1fr}
- #chat #leave{grid-column:1;grid-row:8}
-}
-
+:root{--bg:#313338;--side:#2b2d31;--deep:#1e1f22;--line:#3f4147;--muted:#949ba4;--white:#f2f3f5;--accent:#5865f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:0}
+.card{width:100%;min-height:100vh;background:var(--bg);border:0;border-radius:0;padding:0;box-shadow:none;display:flex;flex-direction:column}
+.brand{font-size:13px;font-weight:900;letter-spacing:1.5px;background:linear-gradient(90deg,#ff3b3b,#ffb52e,#f4e64d,#35d05b,#20c5ff,#a855f7,#ff4da6);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:4px 0 0;font-size:21px;letter-spacing:.5px}.sub{color:var(--muted);margin:5px 0 20px}
+label{display:block;font-weight:700;margin:15px 0 8px}input,button{font:inherit;border-radius:7px}input{width:100%;padding:12px 14px;background:var(--deep);color:var(--white);border:1px solid #111214;outline:none}input:focus{border-color:var(--accent)}
+#entry{width:min(460px,calc(100% - 32px));margin:auto;background:var(--side);padding:28px;border-radius:12px;box-shadow:0 18px 55px #0005}
+.rooms{display:grid;grid-template-columns:1fr;gap:7px}.room{background:#35373c;border:0;border-radius:7px;color:#dbdee1;padding:12px 14px;text-align:left;cursor:pointer}.room:hover{background:#404249}.room.active{background:#404b9b;color:#fff}.room small{display:block;color:#b5bac1;margin-top:3px}
+button.primary{padding:11px 16px;border:0;border-radius:7px;background:var(--accent);color:white;font-weight:750;cursor:pointer}.primary:hover{background:#4752c4}.primary:disabled{opacity:.4;cursor:not-allowed}
+#chat{display:none;flex:1;min-height:100vh;position:relative;padding:0 0 0 0}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242528;padding:0 20px;gap:10px;background:var(--bg);box-shadow:0 1px 0 #0002}
+.top>div{display:flex;align-items:center;gap:12px}.top .brand{display:none}.top h1{font-size:16px;margin:0;font-weight:750}.top .sub{margin:0;color:#b5bac1}.count{color:#b5bac1;font-size:13px;white-space:nowrap}
+.messages{height:calc(100vh - 190px);overflow:auto;background:var(--bg);border-radius:0;margin:0;padding:22px max(22px,calc((100% - 900px)/2));}
+.msg{margin:0 0 18px;overflow-wrap:anywhere;line-height:1.5;padding:2px 0}.msg b{color:#f2f3f5;font-size:14px}.msg b.admin-name{background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe600,#35d05b,#20c5ff,#a855f7,#ff4da6);background-size:250% 100%;animation:rainbow 3s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950}@keyframes rainbow{to{background-position:250% 0}}
+.msg>div{margin-top:3px;color:#dbdee1}.msg.admin-message>div{color:#ff5555}.admin-password{display:none}.admin-password.show{display:block}.msg time{color:#949ba4;font-size:11px;margin-left:8px}.notice{color:#949ba4;font-size:13px;font-style:italic;margin:10px 0}
+#sendForm{position:sticky;bottom:0;margin:0 22px 10px;padding:0;display:flex;gap:9px;background:#383a40;border-radius:9px;padding:8px}.send input{flex:1;min-width:0;background:transparent;border:0;padding:9px}.send input:focus{border:0}.send button{margin:0}
+.voice-tools,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 22px}.voice-tools button,.actions button,.reaction{border:0;background:#404249;color:#dbdee1;border-radius:7px;padding:8px 12px;cursor:pointer}.voice-tools button:hover,.actions button:hover{background:#4a4d55}.voice-tools button:disabled{opacity:.45;cursor:not-allowed}.voice-status{font-size:13px;color:var(--muted);margin:7px 22px;min-height:18px}.msg audio{display:block;max-width:100%;width:280px;margin-top:8px}.error{color:#ff8b8b;min-height:22px;margin-top:10px;font-size:14px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0;margin:0;position:absolute;right:0;top:58px;width:250px;height:calc(100vh - 58px);background:var(--side);border-left:1px solid #242528;padding:18px 14px;overflow:auto}
+.panel{background:transparent;border:0;border-radius:0;padding:0;min-width:0}.panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 12px}.panels>.panel:nth-child(2){display:none}
+.user{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 5px;border-radius:6px;font-size:13px;color:#dbdee1}.user:hover{background:#35373c}.user button{font-size:10px;padding:4px 6px}.user .admin-name{background:linear-gradient(90deg,#ff3b3b,#ffe600,#35d05b,#20c5ff,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+.private-box{margin-top:12px;display:none}.private-box.open{display:block}.private-box .send{margin-top:8px}.private-log{max-height:120px;overflow:auto;color:#c9c9d2;font-size:12px}.voice-users{font-size:13px;color:#c5c6d0;margin:8px 22px}.voice-user{padding:4px 0}.foot{display:none}.admin-tag{color:#fbbf24;font-size:10px;margin-left:5px}
+#chat>.panel{margin:0 22px 12px;background:#2b2d31;padding:12px;border-radius:8px}
+#leave{position:fixed;left:12px;bottom:12px;background:#232428!important;border:0;border-radius:7px;color:#b5bac1!important;padding:9px 12px}
+@media(max-width:760px){.panels{width:175px;padding:14px 9px}.messages{padding:18px 190px 18px 16px;height:calc(100vh - 190px)}#sendForm{margin-right:190px;margin-left:12px}.top{padding:0 12px}.top h1{font-size:15px}.voice-tools{margin-left:12px;margin-right:190px}.voice-status{margin-left:12px;margin-right:190px}#chat>.panel{margin-right:190px;margin-left:12px}}
+@media(max-width:540px){.panels{position:static;width:auto;height:auto;border-left:0;border-top:1px solid #242528;padding:10px 14px;max-height:145px}.panels>.panel:nth-child(2){display:none}.messages{height:calc(100vh - 245px);padding:14px}.top{height:52px}.top .sub{font-size:12px}#sendForm{margin:0 10px 8px}.voice-tools{margin:8px 10px}.voice-status{margin:5px 10px}#chat>.panel{margin:8px 10px;padding:10px}#leave{position:static;align-self:flex-start;margin:8px 10px!important}.msg{margin-bottom:14px}}
 </style></head>
 <body><main class="card">
 <section id="entry">
@@ -86,8 +59,8 @@ const $=id=>document.getElementById(id),rooms=$("rooms");
 for(let i=1;i<=5;i++){const b=document.createElement("button");b.className="room"+(i===1?" active":"");b.innerHTML=`Oda ${i}<small id="roomCount-${i}">0/50 kişi</small>`;b.type="button";b.onclick=()=>{selected=String(i);document.querySelectorAll(".room").forEach(x=>x.classList.remove("active"));b.classList.add("active")};rooms.appendChild(b)}
 function notice(text){const p=document.createElement("p");p.className="notice";p.textContent=text;$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
 function messageHeader(p,data){const b=document.createElement("b");b.textContent=data.name;if(data.isAdmin)b.className="admin-name";const t=document.createElement("time");t.textContent=new Date(data.time).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});p.append(b,t)}
-function addMessage(data){const p=document.createElement("div");p.className="msg";p.dataset.messageId=data.id||"";messageHeader(p,data);const body=document.createElement("div");body.className="message-body";body.textContent=data.message;if(data.isAdmin)p.classList.add("is-admin");p.append(body);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
-function addAudioMessage(data){const p=document.createElement("p");p.className="msg"+(data.isAdmin?" is-admin":"");messageHeader(p,data);const player=document.createElement("audio");player.controls=true;player.preload="metadata";player.src=URL.createObjectURL(new Blob([data.audio],{type:data.mimeType}));p.append(player);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
+function addMessage(data){const p=document.createElement("div");p.className="msg"+(data.isAdmin?" admin-message":"");p.dataset.messageId=data.id||"";messageHeader(p,data);const body=document.createElement("div");body.textContent=data.message;p.append(body);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
+function addAudioMessage(data){const p=document.createElement("p");p.className="msg"+(data.isAdmin?" admin-message":"");messageHeader(p,data);const player=document.createElement("audio");player.controls=true;player.preload="metadata";player.src=URL.createObjectURL(new Blob([data.audio],{type:data.mimeType}));p.append(player);$("messages").appendChild(p);$("messages").scrollTop=$("messages").scrollHeight}
 $("join").onclick=()=>{const name=$("nickname").value.trim();$("entryError").textContent="";socket.emit("joinRoom",{name,room:selected,adminPassword:$("adminPassword").value},result=>{if(!result?.ok){$("entryError").textContent=result?.error||"Bağlantı kurulamadı.";return}joined=true;window.isAdminUser=name.toLocaleLowerCase("tr-TR")==="hako(admin)";$("entry").style.display="none";$("chat").style.display="block";$("roomTitle").textContent="Oda "+selected;$("count").textContent=result.count+" / 50";notice("Sohbete hoş geldin, "+name+"!");$("message").focus()})};
 $("nickname").addEventListener("input",()=>{$("adminPasswordWrap").classList.toggle("show",$("nickname").value.trim().toLocaleLowerCase("tr-TR")==="hako(admin)")});
 $("sendForm").onsubmit=e=>{e.preventDefault();const v=$("message").value.trim();if(v){socket.emit("chatMessage",v);$("message").value=""}};
