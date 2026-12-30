@@ -15,10 +15,18 @@ const voiceMembers = new Map(Array.from({length: 5}, (_, i) => [`${i+1}`, new Se
 const getRoomCounts = () => Object.fromEntries([...roomMembers].map(([room, members]) => [room, members.size]));
 const getVoiceCounts = () => Object.fromEntries([...voiceMembers].map(([room, members]) => [room, members.size]));
 
+const NAME_COLORS = ["#4ea8ff","#ff5c5c","#4ade80","#facc15","#c084fc","#fb923c","#f472b6","#22d3ee","#a3e635","#818cf8","#2dd4bf","#e879f9","#d6a77a","#fda4af","#93c5fd","#f1f5f9"];
+// Odada en az kullanılan rengi seçer; 16 kişiye kadar herkesin rengi farklı olur.
+function pickColor(members) {
+  const used = [...members].map(id => io.sockets.sockets.get(id)?.data.color);
+  const count = color => used.filter(c => c === color).length;
+  return NAME_COLORS.reduce((best, color) => count(color) < count(best) ? color : best);
+}
+
 function roomUsers(room) {
   return [...(roomMembers.get(room) || [])].map(id => {
     const s = io.sockets.sockets.get(id);
-    return s ? { id, name: s.data.name, isAdmin: s.data.isAdmin === true, muted: s.data.muted === true } : null;
+    return s ? { id, color: s.data.color, name: s.data.name, isAdmin: s.data.isAdmin === true, muted: s.data.muted === true } : null;
   }).filter(Boolean);
 }
 function publishUsers(room) { io.to(room).emit("users", roomUsers(room)); }
@@ -51,9 +59,10 @@ io.on("connection", socket => {
     socket.data.room = room;
     socket.data.muted = false;
     socket.data.blocked = new Set();
+    socket.data.color = pickColor(members);
     members.add(socket.id);
     socket.join(room);
-    reply({ ok: true, room, count: members.size, limit: TEXT_ROOM_LIMIT });
+    reply({ ok: true, color: socket.data.color, room, count: members.size, limit: TEXT_ROOM_LIMIT });
     socket.to(room).emit("notice", `${socket.data.name} sohbete katıldı.`);
     io.to(room).emit("roomCount", members.size);
     io.emit("roomCounts", getRoomCounts());
@@ -65,7 +74,7 @@ io.on("connection", socket => {
     if (!room || socket.data.muted) return;
     const message = String(raw || "").trim().slice(0, 1000);
     if (!message) return;
-    io.to(room).emit("chatMessage", { id: `${Date.now()}-${socket.id}`, senderId: socket.id, name: socket.data.name, isAdmin: socket.data.isAdmin === true, message, time: new Date().toISOString() });
+    io.to(room).emit("chatMessage", { id: `${Date.now()}-${socket.id}`, senderId: socket.id, color: socket.data.color, name: socket.data.name, isAdmin: socket.data.isAdmin === true, message, time: new Date().toISOString() });
   });
 
   socket.on("audioMessage", ({ audio, mimeType } = {}) => {
@@ -77,7 +86,7 @@ io.on("connection", socket => {
     const allowedTypes = ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg"];
     const safeMimeType = String(mimeType || "").split(";")[0].toLowerCase();
     if (!allowedTypes.includes(safeMimeType)) { socket.emit("audioError", "Bu ses biçimi desteklenmiyor."); return; }
-    io.to(room).emit("audioMessage", { name: socket.data.name, isAdmin: socket.data.isAdmin === true, audio, mimeType: safeMimeType, time: new Date().toISOString() });
+    io.to(room).emit("audioMessage", { color: socket.data.color, name: socket.data.name, isAdmin: socket.data.isAdmin === true, audio, mimeType: safeMimeType, time: new Date().toISOString() });
   });
 
   socket.on("privateMessage", ({ targetId, message } = {}, reply = () => {}) => {
@@ -143,7 +152,7 @@ io.on("connection", socket => {
       const jwt = await token.toJwt();
       io.emit("voiceCounts", getVoiceCounts());
       io.to(room).emit("voiceUsers", { room, users: [...members].map(id => {
-        const s=io.sockets.sockets.get(id); return s ? {id,name:s.data.name,isAdmin:s.data.isAdmin===true}:null;
+        const s=io.sockets.sockets.get(id); return s ? {id,color:s.data.color,name:s.data.name,isAdmin:s.data.isAdmin===true}:null;
       }).filter(Boolean) });
       reply({ok:true,token:jwt,url:livekitUrl,room:`anon-chat-${room}`});
     } catch (e) {
@@ -157,7 +166,7 @@ io.on("connection", socket => {
     if (!room) return;
     voiceMembers.get(room).delete(socket.id);
     io.emit("voiceCounts", getVoiceCounts());
-    io.to(room).emit("voiceUsers", {room,users:[...voiceMembers.get(room)].map(id=>{const s=io.sockets.sockets.get(id);return s?{id,name:s.data.name,isAdmin:s.data.isAdmin===true}:null}).filter(Boolean)});
+    io.to(room).emit("voiceUsers", {room,users:[...voiceMembers.get(room)].map(id=>{const s=io.sockets.sockets.get(id);return s?{id,color:s.data.color,name:s.data.name,isAdmin:s.data.isAdmin===true}:null}).filter(Boolean)});
   });
 
   socket.on("disconnect", () => {
@@ -169,7 +178,7 @@ io.on("connection", socket => {
     io.to(room).emit("roomCount", roomMembers.get(room).size);
     io.emit("roomCounts", getRoomCounts());
     io.emit("voiceCounts", getVoiceCounts());
-    io.to(room).emit("voiceUsers", {room,users:[...voiceMembers.get(room)].map(id=>{const s=io.sockets.sockets.get(id);return s?{id,name:s.data.name,isAdmin:s.data.isAdmin===true}:null}).filter(Boolean)});
+    io.to(room).emit("voiceUsers", {room,users:[...voiceMembers.get(room)].map(id=>{const s=io.sockets.sockets.get(id);return s?{id,color:s.data.color,name:s.data.name,isAdmin:s.data.isAdmin===true}:null}).filter(Boolean)});
     publishUsers(room);
   });
 });
